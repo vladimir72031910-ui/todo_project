@@ -4,7 +4,7 @@
 // import viteLogo from './assets/vite.svg'
 import './App.css'
 import MainSection from './MainSection.tsx'
-import SectionTasks from './SectionTasks.tsx'
+
 
 function App() {
   // const [count, setCount] = useState(0)
@@ -12,7 +12,7 @@ function App() {
   return (
     <>
      <MainSection />
-      <SectionTasks />
+     
 
      
     </>
