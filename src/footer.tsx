@@ -1,10 +1,28 @@
+import type { Dispatch, SetStateAction } from "react";
 import FooterLists from "./footerLists";
-function Footer() {
+
+
+
+type FooterProps = {
+  selectedFilter: string;
+  setSelectedFilter: Dispatch<SetStateAction<string>>;
+  ClearCompleted: ()=> void;
+};
+
+
+    
+
+function Footer({ selectedFilter, setSelectedFilter, ClearCompleted }: FooterProps) {
   return (
     <footer className="footer">
         <span className="todo-count">1 items left</span>
-        <FooterLists />
-       <button className="clear-completed">Clear completed</button>
+        <FooterLists
+            selectedFilter={selectedFilter}
+            setSelectedFilter={setSelectedFilter}
+        />
+       <button className="clear-completed" onClick={ClearCompleted}>
+        Clear completed
+        </button>
     </footer>
   );
 }

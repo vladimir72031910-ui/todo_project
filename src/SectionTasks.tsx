@@ -1,7 +1,12 @@
 
 import { useState } from "react";
+
 import { TodoList } from "./TodoList.tsx";
 import Footer from "./footer.tsx";
+
+
+
+
 
 function SectionTasks() {
      const[todos, setTodos] = useState([ 
@@ -10,10 +15,31 @@ function SectionTasks() {
                 { id: 3, description: 'Active task', created: '5 minutes ago', completed: false },
     
             ]);
+            const [selectedFilter, setSelectedFilter] = useState("All");
+            const filteredTodos = todos.filter((todo) => {
+                if (selectedFilter === "All") {
+                    return true;
+                }
+                if (selectedFilter === "Active") {
+                    return !todo.completed;
+                }
+                if (selectedFilter === "Completed") {
+                    return todo.completed;
+                }
+                return false;
+            });
+            const ClearCompleted = () =>{
+                 setTodos(todos.filter((todo)=> !todo.completed));
+                
+                };
     return (
        <section className="main">
-            <TodoList todos={todos} setTodos={setTodos} />
-            <Footer />
+            <TodoList todos={filteredTodos} setTodos={setTodos} />
+            <Footer 
+                selectedFilter={selectedFilter}
+                setSelectedFilter={setSelectedFilter}
+                ClearCompleted={ClearCompleted}
+            />
         </section>
     );
 }
