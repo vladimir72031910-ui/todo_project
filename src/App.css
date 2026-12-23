@@ -503,6 +503,7 @@
 
 .filters li button:not(.selected) {
   cursor: pointer;
+   background-color: #fff;
 }
 
 .filters li:hover button {
@@ -510,6 +511,8 @@
 }
 
 .filters li button.selected {
+   background-color: #fff;
+ 
   border-color: rgba(175, 47, 47, 0.2);
 }
 
